@@ -1,0 +1,45 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\LandingSetting;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class LandingSettingSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $sections = LandingSetting::getSections();
+        $order = 1;
+
+        // Remove legacy logistics sections that no longer apply
+        DB::table('landing_settings')
+            ->whereIn('section_key', ['stats', 'prohibited_items'])
+            ->delete();
+
+        foreach ($sections as $key => $s) {
+            // Force nav/footer flags for agribusiness menu
+            $navbar = in_array($key, ['hero', 'about', 'services', 'whyus', 'projects', 'gallery', 'partners', 'team', 'blog', 'faq', 'contact'], true);
+            $footer = in_array($key, ['about', 'services', 'projects', 'gallery', 'partners', 'team', 'blog', 'faq', 'contact'], true);
+            LandingSetting::updateOrCreate(
+                ['section_key' => $key],
+                [
+                    'section_name'     => $s['name'],
+                    'component_name'   => $s['component'],
+                    'icon'             => $s['icon'],
+                    'enabled'          => true,
+                    'order'            => $order,
+                    'section_title'    => $s['default_title'],
+                    'section_subtitle' => $s['default_subtitle'],
+                    'route_path'       => $s['route_path'],
+                    'nav_label'        => $s['nav_label'],
+                    'show_in_navbar'   => $navbar,
+                    'show_in_footer'   => $footer,
+                    'display_options'  => [],
+                ]
+            );
+            $order++;
+        }
+    }
+}
