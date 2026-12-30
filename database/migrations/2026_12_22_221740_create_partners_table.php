@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('partners', function (Blueprint $table) {
             $table->id();
             $table->string('name')->nullable();             // optional
-            $table->string('logo');                        // REQUIRED — path to logo image
+            $table->string('logo')->nullable();                        // REQUIRED — path to logo image
             $table->string('website')->nullable();         // optional URL
             $table->string('description')->nullable();     // optional short text
             $table->integer('order')->default(0);          // optional sort order

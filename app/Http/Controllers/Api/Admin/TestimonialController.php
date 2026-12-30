@@ -49,7 +49,7 @@ class TestimonialController extends Controller
             'name' => 'required|string|max:255',
             'title' => 'nullable|string|max:255',
             'content' => 'required|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:6144',
             'rating' => 'nullable|integer|min:1|max:5',
             'order' => 'nullable|integer',
             'status' => 'sometimes|boolean'
@@ -100,7 +100,7 @@ class TestimonialController extends Controller
             'name' => 'sometimes|string|max:255',
             'title' => 'nullable|string|max:255',
             'content' => 'sometimes|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:6144',
             'rating' => 'nullable|integer|min:1|max:5',
             'order' => 'nullable|integer',
             'status' => 'sometimes|boolean'

@@ -50,7 +50,7 @@ class WhyUsSectionController extends Controller
         $validated = validator($data, [
             'title'    => 'required|string|max:255',
             'content'  => 'nullable|string',
-            'image'    => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'image'    => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:6144',
             'features' => 'nullable|array',
             'status'   => 'sometimes|boolean',
         ])->validate();
@@ -97,7 +97,7 @@ class WhyUsSectionController extends Controller
         $validated = validator($data, [
             'title'    => 'sometimes|string|max:255',
             'content'  => 'nullable|string',
-            'image'    => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'image'    => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:6144',
             'features' => 'nullable|array',
             'status'   => 'sometimes|boolean',
         ])->validate();

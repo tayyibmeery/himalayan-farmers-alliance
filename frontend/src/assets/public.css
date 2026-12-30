@@ -1,0 +1,255 @@
+/* ==========================================================
+   Himalayan Farmers Alliance — public site design system
+   Everything is scoped under .hfa so it never leaks into admin.
+   ========================================================== */
+.hfa {
+    --forest-950: #10281a;
+    --forest-900: #1b4229;
+    --forest-800: #255a39;
+    --forest-700: #327a4e;
+    --leaf: #57ab74;
+    --sage: #e8f0e5;
+    --wheat: #d9a441;
+    --wheat-dark: #b98320;
+    --cream: #f8f5ec;
+    --paper: #fffdf8;
+    --ink: #16241d;
+    --ink-soft: #4c5b52;
+    --line: #e2ddcd;
+    --radius: 16px;
+    --shadow-sm: 0 1px 2px rgba(27, 66, 41, .06);
+    --shadow-md: 0 18px 40px -18px rgba(27, 66, 41, .26);
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+}
+
+.hfa *,
+.hfa *::before,
+.hfa *::after {
+    box-sizing: border-box;
+}
+
+.hfa h1,
+.hfa h2,
+.hfa h3,
+.hfa h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0;
+}
+
+.hfa p {
+    margin: 0;
+    line-height: 1.7;
+    color: var(--ink-soft);
+}
+
+.hfa a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.hfa img {
+    max-width: 100%;
+    display: block;
+}
+
+.hfa ul {
+    margin: 0;
+    padding: 0;
+}
+
+.hfa :focus-visible {
+    outline: 3px solid rgba(217, 164, 65, .7);
+    outline-offset: 2px;
+}
+
+html {
+    scroll-padding-top: 80px;
+    scroll-behavior: smooth;
+}
+
+.hfa .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 32px);
+}
+
+/* ---------- Sections ---------- */
+.hfa .section {
+    padding: clamp(40px, 6vw, 72px) 0;
+    position: relative;
+}
+
+.hfa .section-paper {
+    background: var(--paper);
+}
+
+.hfa .section-sage {
+    background: var(--sage);
+}
+
+.hfa .section-dark {
+    background: var(--forest-900);
+    background-image: radial-gradient(rgba(217, 164, 65, .11) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: #fff;
+}
+
+.hfa .section-dark h2,
+.hfa .section-dark h3 {
+    color: #fff;
+}
+
+.hfa .section-dark p {
+    color: rgba(255, 255, 255, .75);
+}
+
+.hfa .section-head {
+    max-width: 700px;
+    margin: 0 auto clamp(28px, 4.5vw, 48px);
+    text-align: center;
+}
+
+.hfa .section-head h2 {
+    font-size: clamp(28px, 4.2vw, 44px);
+    margin-top: 12px;
+}
+
+.hfa .section-head p {
+    margin-top: 14px;
+    font-size: clamp(15px, 1.6vw, 17px);
+}
+
+.hfa .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--leaf);
+}
+
+.hfa .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+}
+
+.hfa .section-head .eyebrow::after {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+}
+
+.hfa .section-dark .eyebrow,
+.hfa .eyebrow.on-dark {
+    color: var(--wheat);
+}
+
+/* ---------- Buttons ---------- */
+.hfa .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    font: 600 14.5px var(--font-body);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.hfa .btn-primary {
+    background: var(--wheat);
+    color: var(--forest-950);
+}
+
+.hfa .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -8px rgba(217, 164, 65, .6);
+    background: #e2b150;
+}
+
+.hfa .btn-light {
+    border-color: rgba(255, 255, 255, .4);
+    color: #fff;
+}
+
+.hfa .btn-light:hover {
+    background: rgba(255, 255, 255, .1);
+    border-color: #fff;
+}
+
+.hfa .btn-outline {
+    border-color: var(--forest-800);
+    color: var(--forest-800);
+}
+
+.hfa .btn-outline:hover {
+    background: var(--forest-800);
+    color: #fff;
+}
+
+/* ---------- Shared bits ---------- */
+.hfa .chip {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--sage);
+    color: var(--forest-700);
+}
+
+.hfa .chip-wheat {
+    background: #f6e8c6;
+    color: #7a5410;
+}
+
+.hfa .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.hfa .card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.hfa .empty-state {
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--ink-soft);
+    font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hfa * {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

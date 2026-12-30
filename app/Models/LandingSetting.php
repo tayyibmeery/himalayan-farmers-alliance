@@ -177,18 +177,7 @@ class LandingSetting extends Model
                 'show_in_navbar' => false,
                 'show_in_footer' => false,
             ],
-            'prohibited_items' => [
-                'key' => 'prohibited_items',
-                'name' => 'Prohibited Items',
-                'component' => 'ProhibitedItemsSection',
-                'icon' => 'fas fa-ban',
-                'route_path' => '#prohibited-items',
-                'nav_label' => 'Prohibited Items',
-                'default_title' => 'Prohibited Items',
-                'default_subtitle' => 'Items we cannot ship',
-                'show_in_navbar' => false,
-                'show_in_footer' => true,
-            ],
+           
             'gallery' => [
                 'key' => 'gallery',
                 'name' => 'Gallery',

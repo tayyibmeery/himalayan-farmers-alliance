@@ -41,7 +41,7 @@ class PartnerController extends Controller
     {
         $validated = $request->validate([
             'name'        => 'nullable|string|max:255',
-            'logo'        => 'required|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'logo'        => 'required|image|mimes:jpeg,png,jpg,gif,svg,webp|max:6144',
             'website'     => 'nullable|string|max:255',
             'description' => 'nullable|string|max:500',
             'order'       => 'nullable|integer',
@@ -73,7 +73,7 @@ class PartnerController extends Controller
     {
         $validated = $request->validate([
             'name'         => 'nullable|string|max:255',
-            'logo'         => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'logo'         => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:6144',
             'website'      => 'nullable|string|max:255',
             'description'  => 'nullable|string|max:500',
             'order'        => 'nullable|integer',

@@ -8,6 +8,27 @@ use Illuminate\Support\Facades\DB;
 
 class LandingSettingSeeder extends Seeder
 {
+    /**
+     * Maps each section_key to the real DOM id rendered by its Vue component.
+     * This is the single source of truth so the navbar href always matches
+     * an element that exists on the page.
+     */
+    private array $routePaths = [
+        'hero'         => '#home-section',
+        'about'        => '#about-section',
+        'services'     => '#services-section',
+        'whyus'        => '#why-us-section',
+        'projects'     => '#projects',
+        'gallery'      => '#gallery',
+        'partners'     => '#partners-section',
+        'testimonials' => '#testimonials-section',
+        'team'         => '#team-section',
+        'pricing'      => '#pricing-section',
+        'faq'          => '#faq-section',
+        'blog'         => '#blog',
+        'contact'      => '#contact-section',
+    ];
+
     public function run(): void
     {
         $sections = LandingSetting::getSections();
@@ -20,8 +41,32 @@ class LandingSettingSeeder extends Seeder
 
         foreach ($sections as $key => $s) {
             // Force nav/footer flags for agribusiness menu
-            $navbar = in_array($key, ['hero', 'about', 'services', 'whyus', 'projects', 'gallery', 'partners', 'team', 'blog', 'faq', 'contact'], true);
-            $footer = in_array($key, ['about', 'services', 'projects', 'gallery', 'partners', 'team', 'blog', 'faq', 'contact'], true);
+            $navbar = in_array($key, [
+                'hero',
+                'about',
+                'services',
+                'whyus',
+                'projects',
+                'gallery',
+                'partners',
+                'team',
+                'blog',
+                'faq',
+                'contact',
+            ], true);
+
+            $footer = in_array($key, [
+                'about',
+                'services',
+                'projects',
+                'gallery',
+                'partners',
+                'team',
+                'blog',
+                'faq',
+                'contact',
+            ], true);
+
             LandingSetting::updateOrCreate(
                 ['section_key' => $key],
                 [
@@ -32,7 +77,7 @@ class LandingSettingSeeder extends Seeder
                     'order'            => $order,
                     'section_title'    => $s['default_title'],
                     'section_subtitle' => $s['default_subtitle'],
-                    'route_path'       => $s['route_path'],
+                    'route_path'       => $this->routePaths[$key] ?? $s['route_path'],
                     'nav_label'        => $s['nav_label'],
                     'show_in_navbar'   => $navbar,
                     'show_in_footer'   => $footer,
